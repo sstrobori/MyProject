@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover tech career paths, skills, tools, and a beginner-friendly roadmap for your next move in technology.">
+    <title>Tech Career Path Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <header class="hero">
+        <div>
+            <p class="eyebrow">Career coach for tech futures</p>
+            <h1>🚀 Tech Career Path Finder</h1>
+            <p class="subtitle">
+                Explore the best tech roles, match your interests, and unlock a clear learning path for your next career move.
+            </p>
+        </div>
+        <div class="match-panel">
+            <label for="interestSelect">What excites you most?</label>
+            <select id="interestSelect">
+                <option value="">Choose a passion</option>
+                <option value="web">Building modern websites and apps</option>
+                <option value="cyber">Protecting systems from hackers</option>
+                <option value="ai">Designing intelligent machines</option>
+                <option value="data">Turning data into decisions</option>
+            </select>
+            <button id="findButton" class="primary">Show my match</button>
+            <p class="hint">Use the cards below to explore each role or match by interest.</p>
+        </div>
+    </header>
+
+    <section class="buttons">
+        <button class="role-btn" data-role="web">🌐 Web Developer</button>
+        <button class="role-btn" data-role="cyber">🛡️ Cybersecurity</button>
+        <button class="role-btn" data-role="ai">🤖 AI Engineer</button>
+        <button class="role-btn" data-role="data">📊 Data Analyst</button>
+    </section>
+
+    <section id="careerCard" class="card hidden">
+        <div class="card-header">
+            <h2 id="careerTitle"></h2>
+            <span id="careerBadge" class="badge"></span>
+        </div>
+
+        <div class="card-grid">
+            <div class="card-block">
+                <p class="label">What they do</p>
+                <p id="careerDescription"></p>
+            </div>
+            <div class="card-block">
+                <p class="label">Skills</p>
+                <ul id="careerSkills" class="detail-list"></ul>
+            </div>
+            <div class="card-block">
+                <p class="label">Tools</p>
+                <ul id="careerTools" class="detail-list"></ul>
+            </div>
+            <div class="card-block">
+                <p class="label">First steps</p>
+                <ol id="careerRoadmap" class="roadmap-list"></ol>
+            </div>
+        </div>
+
+        <div class="stats-row">
+            <div>
+                <p class="label">Beginner friendliness</p>
+                <div class="progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </div>
+            <div>
+                <p class="label">Growth outlook</p>
+                <p id="careerGrowth"></p>
+            </div>
+            <div>
+                <p class="label">Salary range</p>
+                <p id="careerSalary"></p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        Built with HTML, CSS, JavaScript &amp; GitHub Copilot ✨
+    </footer>
+</div>
+
+<script>
+const careers = {
+    web: {
+        title: "🌐 Web Developer",
+        description: "Create polished websites and web apps with user-friendly design, interactivity, and responsive layouts.",
+        skills: ["HTML & CSS", "JavaScript", "Responsive Design", "Version Control"],
+        tools: ["VS Code", "GitHub", "Chrome DevTools", "Figma"],
+        roadmap: ["Learn HTML and CSS", "Build interactive layouts", "Master JavaScript", "Publish real projects"],
+        progress: 90,
+        salary: "$55k–$110k",
+        growth: "+12% by 2030",
+        badge: "Best for creative builders"
+    },
+    cyber: {
+        title: "🛡️ Cybersecurity Specialist",
+        description: "Protect networks and systems by finding vulnerabilities, responding to incidents, and building secure defenses.",
+        skills: ["Networking", "Linux", "Ethical Hacking", "Incident Response"],
+        tools: ["Wireshark", "Kali Linux", "Burp Suite", "Splunk"],
+        roadmap: ["Learn networking fundamentals", "Practice Linux commands", "Study security tools", "Earn a certification"],
+        progress: 70,
+        salary: "$70k–$130k",
+        growth: "+15% by 2030",
+        badge: "Best for problem solvers"
+    },
+    ai: {
+        title: "🤖 AI Engineer",
+        description: "Design intelligent systems with machine learning and automation to solve complex problems at scale.",
+        skills: ["Python", "Machine Learning", "Data Modeling", "Math Foundations"],
+        tools: ["TensorFlow", "Jupyter", "PyTorch", "Google Colab"],
+        roadmap: ["Learn Python", "Study ML concepts", "Build models", "Deploy intelligence"],
+        progress: 60,
+        salary: "$80k–$150k",
+        growth: "+22% by 2030",
+        badge: "Best for math-minded creators"
+    },
+    data: {
+        title: "📊 Data Analyst",
+        description: "Turn raw data into insights with analysis, dashboards, and clear reporting for smart decisions.",
+        skills: ["SQL", "Excel", "Statistics", "Visualization"],
+        tools: ["Power BI", "Tableau", "Python", "Google Sheets"],
+        roadmap: ["Learn SQL", "Build dashboards", "Analyze datasets", "Share insights"],
+        progress: 85,
+        salary: "$60k–$120k",
+        growth: "+14% by 2030",
+        badge: "Best for analytical thinkers"
+    }
+};
+
+function renderList(elementId, items) {
+    const container = document.getElementById(elementId);
+    container.innerHTML = items.map(item => `<li>${item}</li>`).join("");
+}
+
+function renderRoadmap(elementId, steps) {
+    const container = document.getElementById(elementId);
+    container.innerHTML = steps.map(step => `<li>${step}</li>`).join("");
+}
+
+function showCareer(type) {
+    const career = careers[type];
+    if (!career) return;
+
+    document.getElementById("careerCard").classList.remove("hidden");
+    document.getElementById("careerTitle").innerText = career.title;
+    document.getElementById("careerBadge").innerText = career.badge;
+    document.getElementById("careerDescription").innerText = career.description;
+    renderList("careerSkills", career.skills);
+    renderList("careerTools", career.tools);
+    renderRoadmap("careerRoadmap", career.roadmap);
+    document.getElementById("progressBar").style.width = career.progress + "%";
+    document.getElementById("careerGrowth").innerText = career.growth;
+    document.getElementById("careerSalary").innerText = career.salary;
+    setActiveRole(type);
+}
+
+function setActiveRole(type) {
+    document.querySelectorAll(".role-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.role === type);
+    });
+}
+
+function handleMatch() {
+    const select = document.getElementById("interestSelect");
+    const role = select.value;
+    if (role) {
+        showCareer(role);
+        return;
+    }
+    alert("Choose an interest to see your best match.");
+}
+
+document.querySelectorAll(".role-btn").forEach(btn => {
+    btn.addEventListener("click", () => showCareer(btn.dataset.role));
+});
+
+document.getElementById("findButton").addEventListener("click", handleMatch);
+</script>
+
+</body>
+</html>
